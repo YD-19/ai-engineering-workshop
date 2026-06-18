@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI x Engineering for Power & Energy workshop agenda and information.">
+  <title>AI × Engineering for Power & Energy Workshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Spline+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --graphite: #070707;
+      --graphite-2: #101111;
+      --graphite-3: #17191a;
+      --ink: #f3f7f5;
+      --muted: #aab8b6;
+      --soft: #71807d;
+      --line: rgba(243, 247, 245, 0.14);
+      --line-strong: rgba(243, 247, 245, 0.24);
+      --teal: #31ded2;
+      --teal-deep: #128f8a;
+      --amber: #f3b743;
+      --lime: #c6ef5f;
+      --panel: rgba(20, 22, 22, 0.76);
+      --panel-2: rgba(12, 13, 13, 0.86);
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--graphite);
+      color: var(--ink);
+      font-family: "Spline Sans", Arial, sans-serif;
+      line-height: 1.5;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site {
+      min-height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(49, 222, 210, 0.13), transparent 28rem),
+        radial-gradient(circle at 20% 70%, rgba(243, 183, 67, 0.11), transparent 26rem),
+        linear-gradient(180deg, #090909 0%, #121313 47%, #090909 100%);
+    }
+
+    .hero {
+      min-height: 86svh;
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      padding: 32px 0 44px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    #energy-field {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      background: #070707;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(7, 7, 7, 0.96) 0%, rgba(7, 7, 7, 0.78) 44%, rgba(7, 7, 7, 0.34) 100%),
+        linear-gradient(180deg, rgba(7, 7, 7, 0.2) 0%, rgba(7, 7, 7, 0.78) 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 170px;
+      z-index: -1;
+      background: linear-gradient(180deg, transparent, rgba(7, 7, 7, 0.96));
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 22px 0;
+      z-index: 5;
+    }
+
+    .nav-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #06110f;
+      background: linear-gradient(135deg, var(--teal), var(--lime));
+      box-shadow: 0 14px 34px rgba(49, 222, 210, 0.18);
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding-top: 64px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--amber);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--lime);
+      box-shadow: 0 0 18px rgba(198, 239, 95, 0.8);
+      transform: rotate(45deg);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 850px;
+      font-family: "Bricolage Grotesque", "Spline Sans", sans-serif;
+      font-size: 78px;
+      line-height: 0.95;
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+
+    h1 .accent {
+      color: var(--teal);
+      text-shadow: 0 0 28px rgba(49, 222, 210, 0.38);
+    }
+
+    h1 .energy {
+      color: var(--amber);
+      text-shadow: 0 0 28px rgba(243, 183, 67, 0.32);
+    }
+
+    .lead {
+      max-width: 710px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .lead strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .button svg {
+      flex: 0 0 auto;
+    }
+
+    .button.primary {
+      color: #06110f;
+      background: var(--teal);
+      box-shadow: 0 18px 46px rgba(49, 222, 210, 0.18);
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .info-strip {
+      position: relative;
+      margin-top: -38px;
+      z-index: 4;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(13, 14, 14, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 24px 80px var(--shadow);
+      overflow: hidden;
+    }
+
+    .fact {
+      padding: 22px 20px;
+      border-right: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .fact:last-child {
+      border-right: 0;
+    }
+
+    .label {
+      color: var(--soft);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .value {
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .value small {
+      display: block;
+      margin-top: 4px;
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    .section-dark {
+      background: rgba(5, 5, 5, 0.4);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+
+    .section-num {
+      color: var(--amber);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding-top: 8px;
+    }
+
+    h2 {
+      font-family: "Bricolage Grotesque", "Spline Sans", sans-serif;
+      font-size: 42px;
+      line-height: 1.08;
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+
+    .section-intro {
+      max-width: 780px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .copy {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .copy + .copy {
+      margin-top: 16px;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .topic {
+      min-height: 86px;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .topic svg {
+      margin-top: 2px;
+    }
+
+    .topic span {
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .agenda-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .agenda-item {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 28px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .agenda-time {
+      color: var(--teal);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .agenda-title {
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .agenda-meta {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .agenda-item.feature .agenda-title {
+      color: var(--amber);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .note {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 20px;
+    }
+
+    .note strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .note span {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .day-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .flow-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .flow-item::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 9px;
+      height: 9px;
+      margin-top: 7px;
+      border-radius: 2px;
+      background: var(--lime);
+      transform: rotate(45deg);
+      box-shadow: 0 0 16px rgba(198, 239, 95, 0.7);
+    }
+
+    .contact-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .callout {
+      border: 1px solid rgba(49, 222, 210, 0.35);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(243, 183, 67, 0.14), transparent 18rem),
+        rgba(12, 13, 13, 0.86);
+      padding: 28px;
+    }
+
+    .callout h3 {
+      font-family: "Bricolage Grotesque", "Spline Sans", sans-serif;
+      font-size: 29px;
+      line-height: 1.12;
+      letter-spacing: 0;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .callout p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .mail-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: 8px;
+      color: #06110f;
+      background: var(--teal);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .mail.alt {
+      background: var(--lime);
+    }
+
+    .committee {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .person {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035);
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #06110f;
+      background: linear-gradient(135deg, var(--teal), var(--teal-deep));
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .person.eng .avatar {
+      background: linear-gradient(135deg, var(--amber), #d99823);
+    }
+
+    .name {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .dept {
+      color: var(--soft);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    footer {
+      padding: 32px 0 46px;
+      color: var(--soft);
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      h1 {
+        font-size: 60px;
+      }
+
+      .facts,
+      .day-flow,
+      .notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .fact:nth-child(2) {
+        border-right: 0;
+      }
+
+      .fact:nth-child(1),
+      .fact:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .two-col,
+      .contact-band {
+        grid-template-columns: 1fr;
+      }
+
+      .topics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wrap,
+      .nav-inner {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .hero {
+        min-height: 88svh;
+        padding-bottom: 36px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      h1 {
+        font-size: 46px;
+        line-height: 1;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .facts,
+      .notes-grid,
+      .day-flow,
+      .committee {
+        grid-template-columns: 1fr;
+      }
+
+      .fact {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .fact:last-child {
+        border-bottom: 0;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .section-num {
+        padding-top: 0;
+      }
+
+      h2 {
+        font-size: 34px;
+      }
+
+      .agenda-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 20px 0;
+      }
+
+      .agenda-title {
+        font-size: 18px;
+      }
+
+      .mail {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="nav" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark">AI</span>
+          <span>Clean Energy &amp; Power Cluster</span>
+        </a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#about">About</a>
+          <a href="#agenda">Agenda</a>
+          <a href="#speakers">Speaker notes</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <canvas id="energy-field" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <div class="hero-content">
+            <div class="kicker">In-person half-day workshop</div>
+            <h1 id="hero-title">AI <span class="accent">×</span> Engineering for <span class="energy">Power &amp; Energy</span></h1>
+            <p class="lead">
+              A cross-disciplinary gathering on the synergy between <strong>artificial intelligence</strong> and <strong>engineering</strong>, from physics-informed learning and digital twins to data-driven energy systems.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#agenda">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2v4M16 2v4M4 9h16M6 4h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                View agenda
+              </a>
+              <a class="button secondary" href="mailto:zhihui.li@liverpool.ac.uk,yi.dong@liverpool.ac.uk">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                Email organisers
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="info-strip" aria-label="Workshop details">
+        <div class="wrap">
+          <div class="facts">
+            <div class="fact">
+              <div class="label">Date</div>
+              <div class="value">30 June 2026<small>Tuesday</small></div>
+            </div>
+            <div class="fact">
+              <div class="label">Time</div>
+              <div class="value">10:00-15:30<small>Lunch provided</small></div>
+            </div>
+            <div class="fact">
+              <div class="label">Venue</div>
+              <div class="value">Griffith Board Room<small>Harrison Hughes Building</small></div>
+            </div>
+            <div class="fact">
+              <div class="label">Format</div>
+              <div class="value">Talks and discussion<small>In person</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-num">01</div>
+            <div>
+              <h2 id="about-title">Where AI methods meet engineering questions</h2>
+              <p class="section-intro">
+                The workshop brings together colleagues across Mechanical &amp; Aerospace Engineering, Electrical Engineering &amp; Electronics, Computer Science and related areas to share work, trade ideas and identify new collaborations.
+              </p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <p class="copy">
+                It is an informal platform for ongoing research in AI, machine learning and data-driven methods for engineering research, with a particular focus on clean energy and power.
+              </p>
+              <p class="copy">
+                The day is designed for short talks, practical discussion, project introductions, opportunity mapping and shared research-question development.
+              </p>
+            </div>
+            <div class="topics" aria-label="Scope and topics">
+              <div class="topic">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17l5-5-5-5M12 19h8" stroke="#31ded2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>ML methods for engineering modelling, prediction and optimisation</span>
+              </div>
+              <div class="topic">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1" stroke="#31ded2" stroke-width="2"/><rect x="13" y="13" width="8" height="8" rx="1" stroke="#31ded2" stroke-width="2"/><path d="M11 7h4v4M7 11v4h4" stroke="#31ded2" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>Digital twins and intelligent engineering systems</span>
+              </div>
+              <div class="topic">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5 7c4 0 4 10 8 10M19 7c-4 0-4 10-8 10" stroke="#31ded2" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>Physics-informed and physics-enhanced AI</span>
+              </div>
+              <div class="topic">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0" stroke="#31ded2" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>Scientific ML and data-driven simulation</span>
+              </div>
+              <div class="topic">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="#f3b743" stroke-width="2" stroke-linejoin="round"/></svg>
+                <span>AI for energy systems, thermodynamics, fluids, manufacturing and control</span>
+              </div>
+              <div class="topic">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1" stroke="#f3b743" stroke-width="2"/><path d="M8 20h8M9 16v4M15 16v4" stroke="#f3b743" stroke-width="2" stroke-linecap="round"/></svg>
+                <span>HPC, software tools and AI acceleration for engineering</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="day-flow" aria-label="Activities on the day">
+            <div class="flow-item">Short talks on AI-related engineering research</div>
+            <div class="flow-item">Project introductions and collaboration ideas</div>
+            <div class="flow-item">Open discussion on interdisciplinary directions</div>
+            <div class="flow-item">Networking over refreshments and lunch</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-dark" id="agenda" aria-labelledby="agenda-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-num">02</div>
+            <div>
+              <h2 id="agenda-title">Tentative agenda</h2>
+              <p class="section-intro">
+                The agenda below is integrated from the Word document for the Away Day. Presentation slots include a 15-20 minute talk followed by a 10-minute discussion.
+              </p>
+            </div>
+          </div>
+
+          <ol class="agenda-list">
+            <li class="agenda-item">
+              <time class="agenda-time" datetime="2026-06-30T10:00">10:00-10:20</time>
+              <div>
+                <div class="agenda-title">Arrival, tea/coffee and informal networking</div>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <time class="agenda-time" datetime="2026-06-30T10:20">10:20-10:30</time>
+              <div>
+                <div class="agenda-title">Welcome and opening statement</div>
+                <div class="agenda-meta">Prof. Zhibin Yu</div>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <time class="agenda-time" datetime="2026-06-30T10:30">10:30-11:00</time>
+              <div>
+                <div class="agenda-title">Presentation 1</div>
+                <div class="agenda-meta">Prof. Xiaowei Huang</div>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <time class="agenda-time" datetime="2026-06-30T11:00">11:00-11:30</time>
+              <div>
+                <div class="agenda-title">Presentation 2</div>
+                <div class="agenda-meta">Dr. Yi Dong</div>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <time class="agenda-time" datetime="2026-06-30T11:30">11:30-12:00</time>
+              <div>
+                <div class="agenda-title">Presentation 3</div>
+                <div class="agenda-meta">Dr. Chao Long</div>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <time class="agenda-time" datetime="2026-06-30T12:00">12:00-12:30</time>
+              <div>
+                <div class="agenda-title">Presentation 4</div>
+                <div class="agenda-meta">Dr. Zhihui Li</div>
+              </div>
+            </li>
+            <li class="agenda-item feature">
+              <time class="agenda-time" datetime="2026-06-30T12:30">12:30-13:30</time>
+              <div>
+                <div class="agenda-title">Lunch</div>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <time class="agenda-time" datetime="2026-06-30T13:30">13:30-14:00</time>
+              <div>
+                <div class="agenda-title">Presentation 5</div>
+                <div class="agenda-meta">Speaker TBC</div>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <time class="agenda-time" datetime="2026-06-30T14:00">14:00-14:30</time>
+              <div>
+                <div class="agenda-title">Presentation 6</div>
+                <div class="agenda-meta">Speaker TBC</div>
+              </div>
+            </li>
+            <li class="agenda-item feature">
+              <time class="agenda-time" datetime="2026-06-30T14:30">14:30-15:20</time>
+              <div>
+                <div class="agenda-title">Brainstorming session</div>
+                <div class="agenda-meta">Horizon scanning, opportunity mapping and research question development</div>
+              </div>
+            </li>
+            <li class="agenda-item">
+              <time class="agenda-time" datetime="2026-06-30T15:20">15:20-15:30</time>
+              <div>
+                <div class="agenda-title">Summary of action points and closing remarks</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="speakers" aria-labelledby="speakers-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-num">03</div>
+            <div>
+              <h2 id="speakers-title">Speaker notes</h2>
+              <p class="section-intro">
+                The presentation format from the Word agenda is included here so speakers can prepare around a shared structure.
+              </p>
+            </div>
+          </div>
+          <div class="notes-grid">
+            <div class="note">
+              <strong>Talk structure</strong>
+              <span>Each presentation consists of a 15-20 minute talk followed by a 10-minute discussion.</span>
+            </div>
+            <div class="note">
+              <strong>Focus</strong>
+              <span>Presentations should focus on potential applications of AI within the speaker's research area, including opportunities, challenges and rationale.</span>
+            </div>
+            <div class="note">
+              <strong>Final slide</strong>
+              <span>Speakers are encouraged to close with one important research question in their field and how AI could help address it.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-dark" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <div class="contact-band">
+            <div class="callout">
+              <h2 id="contact-title">Share a short talk or collaboration idea</h2>
+              <p>
+                To take part, send a tentative title or discussion idea to Dr Zhihui Li or Dr Yi Dong.
+              </p>
+              <div class="mail-list">
+                <a class="mail" href="mailto:zhihui.li@liverpool.ac.uk">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  zhihui.li@liverpool.ac.uk
+                </a>
+                <a class="mail alt" href="mailto:yi.dong@liverpool.ac.uk">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  yi.dong@liverpool.ac.uk
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque','Spline Sans',sans-serif;font-size:29px;line-height:1.12;letter-spacing:0;margin-bottom:18px;">Organising committee</h3>
+              <div class="committee">
+                <div class="person eng">
+                  <div class="avatar">ZL</div>
+                  <div><div class="name">Dr Zhihui Li</div><div class="dept">Mechanical &amp; Aerospace Eng</div></div>
+                </div>
+                <div class="person eng">
+                  <div class="avatar">ZY</div>
+                  <div><div class="name">Prof Zhibin Yu</div><div class="dept">Mechanical &amp; Aerospace Eng</div></div>
+                </div>
+                <div class="person eng">
+                  <div class="avatar">CL</div>
+                  <div><div class="name">Dr Chao Long</div><div class="dept">Electrical Eng &amp; Electronics</div></div>
+                </div>
+                <div class="person">
+                  <div class="avatar">YD</div>
+                  <div><div class="name">Dr Yi Dong</div><div class="dept">Computer Science</div></div>
+                </div>
+                <div class="person">
+                  <div class="avatar">XH</div>
+                  <div><div class="name">Prof Xiaowei Huang</div><div class="dept">Computer Science · Head of AI</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>University of Liverpool</span>
+        <span>Clean Energy &amp; Power Cluster · AI Group · Engineering</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("energy-field");
+    const ctx = canvas.getContext("2d");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let frame = 0;
+
+    function resize() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = Math.floor(width * ratio);
+      canvas.height = Math.floor(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      particles = Array.from({ length: Math.max(44, Math.floor(width / 22)) }, (_, i) => ({
+        x: width * (0.42 + Math.random() * 0.58),
+        y: Math.random() * height,
+        vx: -0.15 - Math.random() * 0.35,
+        vy: -0.08 + Math.random() * 0.16,
+        r: 1.2 + Math.random() * 2.1,
+        hue: i % 4 === 0 ? "amber" : "teal"
+      }));
+    }
+
+    function line(x1, y1, x2, y2, color, alpha, lineWidth) {
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = color.replace("ALPHA", alpha);
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+    }
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#070707";
+      ctx.fillRect(0, 0, width, height);
+
+      for (let x = 0; x < width; x += 56) {
+        line(x, 0, x, height, "rgba(243,247,245,ALPHA)", 0.035, 1);
+      }
+      for (let y = 0; y < height; y += 56) {
+        line(0, y, width, y, "rgba(243,247,245,ALPHA)", 0.035, 1);
+      }
+
+      const baseY = height * 0.56;
+      ctx.beginPath();
+      ctx.moveTo(width * 0.37, baseY);
+      for (let x = width * 0.37; x < width + 80; x += 38) {
+        const amp = 22 + Math.sin(frame * 0.025 + x * 0.018) * 16;
+        const y = baseY + Math.sin(frame * 0.03 + x * 0.03) * amp;
+        ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(243,183,67,0.72)";
+      ctx.lineWidth = 3;
+      ctx.shadowBlur = 18;
+      ctx.shadowColor = "rgba(243,183,67,0.48)";
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      const hubX = width * 0.78;
+      const hubY = height * 0.34;
+      for (let i = 0; i < 3; i += 1) {
+        const angle = frame * 0.008 + i * (Math.PI * 2 / 3);
+        ctx.beginPath();
+        ctx.moveTo(hubX, hubY);
+        ctx.quadraticCurveTo(
+          hubX + Math.cos(angle + 0.4) * 80,
+          hubY + Math.sin(angle + 0.4) * 80,
+          hubX + Math.cos(angle) * 145,
+          hubY + Math.sin(angle) * 145
+        );
+        ctx.strokeStyle = "rgba(49,222,210,0.32)";
+        ctx.lineWidth = 18;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(hubX, hubY, 20, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(49,222,210,0.82)";
+      ctx.shadowBlur = 28;
+      ctx.shadowColor = "rgba(49,222,210,0.52)";
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    function drawParticles() {
+      particles.forEach((p, i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < width * 0.38) p.x = width + Math.random() * 60;
+        if (p.y < -20) p.y = height + 20;
+        if (p.y > height + 20) p.y = -20;
+
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const distance = Math.hypot(dx, dy);
+          if (distance < 120) {
+            line(p.x, p.y, q.x, q.y, "rgba(49,222,210,ALPHA)", (1 - distance / 120) * 0.22, 1);
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.hue === "amber" ? "rgba(243,183,67,0.85)" : "rgba(49,222,210,0.88)";
+        ctx.fill();
+      });
+    }
+
+    function draw() {
+      frame += 1;
+      drawGrid();
+      drawParticles();
+      if (!prefersReducedMotion) requestAnimationFrame(draw);
+    }
+
+    resize();
+    draw();
+    window.addEventListener("resize", resize);
+  </script>
+</body>
+</html>
